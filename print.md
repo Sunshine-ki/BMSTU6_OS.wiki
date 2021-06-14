@@ -25,3 +25,20 @@ struct proc_dir_entry {
 extern struct proc_dir_entry *proc_create_data(const char *, umode_t, struct 	proc_dir_entry *, const struct file_operations *, void *);
 struct proc_dir_entry *proc_create(const char *name, umode_t mode, struct proc_dir_entry *parent, const struct file_operations *proc_fops);
 ```
+
+file_operations (версия 5.4)(мейби лучше найти которую нам давали, если нам давали)
+```c
+struct file_operations {
+	struct module *owner;
+	loff_t (*llseek) (struct file *, loff_t, int);
+	ssize_t (*read) (struct file *, char __user *, size_t, loff_t *);
+	ssize_t (*write) (struct file *, const char __user *, size_t, loff_t *);
+	...
+	int (*open) (struct inode *, struct file *);
+	int (*flush) (struct file *, fl_owner_t id);
+	int (*release) (struct inode *, struct file *);
+	...
+	int (*lock) (struct file *, int, struct file_lock *);
+	...
+};
+```
